@@ -1,0 +1,140 @@
+﻿{
+    "entries":  [
+                    {
+                        "name":  "Gezgin",
+                        "score":  799596,
+                        "distance":  10270,
+                        "countryId":  "tr",
+                        "countryName":  "Türkiye",
+                        "date":  "06.12.2026"
+                    },
+                    {
+                        "name":  "Gezgin",
+                        "score":  312234,
+                        "distance":  5446,
+                        "countryId":  "tr",
+                        "countryName":  "Türkiye",
+                        "date":  "06.12.2026"
+                    },
+                    {
+                        "name":  "Zeynep",
+                        "score":  296479,
+                        "distance":  5087,
+                        "countryId":  "tr",
+                        "countryName":  "Türkiye",
+                        "date":  "06.12.2026"
+                    },
+                    {
+                        "name":  "Zeynep",
+                        "score":  244092,
+                        "distance":  3580,
+                        "countryId":  "tr",
+                        "countryName":  "Türkiye",
+                        "date":  "06.12.2026"
+                    },
+                    {
+                        "name":  "Zeynep",
+                        "score":  191449,
+                        "distance":  3467,
+                        "countryId":  "tr",
+                        "countryName":  "Türkiye",
+                        "date":  "06.12.2026"
+                    },
+                    {
+                        "name":  "Gezgin",
+                        "score":  80431,
+                        "distance":  1752,
+                        "countryId":  "tr",
+                        "countryName":  "Türkiye",
+                        "date":  "06.12.2026"
+                    },
+                    {
+                        "name":  "Gezgin",
+                        "score":  70525,
+                        "distance":  1905,
+                        "countryId":  "tr",
+                        "countryName":  "Türkiye",
+                        "date":  "06.12.2026"
+                    },
+                    {
+                        "name":  "Gezgin",
+                        "score":  64836,
+                        "distance":  1786,
+                        "countryId":  "tr",
+                        "countryName":  "Türkiye",
+                        "date":  "06.12.2026"
+                    },
+                    {
+                        "name":  "Gezgin",
+                        "score":  55773,
+                        "distance":  1391,
+                        "countryId":  "gr",
+                        "countryName":  "Yunanistan",
+                        "date":  "06.12.2026"
+                    },
+                    {
+                        "name":  "Gezgin",
+                        "score":  45097,
+                        "distance":  1217,
+                        "countryId":  "us",
+                        "countryName":  "ABD",
+                        "date":  "06.12.2026"
+                    },
+                    {
+                        "name":  "Gezgin",
+                        "score":  29604,
+                        "distance":  1122,
+                        "countryId":  "tr",
+                        "countryName":  "Türkiye",
+                        "date":  "06.12.2026"
+                    },
+                    {
+                        "name":  "Zeynep",
+                        "score":  20854,
+                        "distance":  585,
+                        "countryId":  "tr",
+                        "countryName":  "Türkiye",
+                        "date":  "06.12.2026"
+                    },
+                    {
+                        "name":  "Gezgin",
+                        "score":  10355,
+                        "distance":  494,
+                        "countryId":  "tr",
+                        "countryName":  "Türkiye",
+                        "date":  "06.12.2026"
+                    },
+                    {
+                        "name":  "Gezgin",
+                        "score":  3930,
+                        "distance":  207,
+                        "countryId":  "au",
+                        "countryName":  "Avustralya",
+                        "date":  "06.12.2026"
+                    },
+                    {
+                        "name":  "Zeynep",
+                        "score":  3075,
+                        "distance":  168,
+                        "countryId":  "tr",
+                        "countryName":  "Türkiye",
+                        "date":  "06.12.2026"
+                    },
+                    {
+                        "name":  "Gezgin",
+                        "score":  2512,
+                        "distance":  160,
+                        "countryId":  "us",
+                        "countryName":  "ABD",
+                        "date":  "06.12.2026"
+                    },
+                    {
+                        "name":  "Gezgin",
+                        "score":  1661,
+                        "distance":  146,
+                        "countryId":  "eg",
+                        "countryName":  "Mısır",
+                        "date":  "06.12.2026"
+                    }
+                ]
+}

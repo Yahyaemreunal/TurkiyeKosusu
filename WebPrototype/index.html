@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Türkiye Koşusu: 7 Bölge — 3D Web Prototipi</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <div id="game-stage" class="game-stage">
+      <canvas id="game-canvas"></canvas>
+      <div class="stage-vignette" aria-hidden="true"></div>
+
+      <!-- Oyun İçi HUD -->
+      <div id="hud-layer" class="hud-layer hidden">
+        <div id="speed-lines" class="speed-lines" aria-hidden="true"></div>
+        <div id="floating-fx-layer" class="floating-fx-layer" aria-hidden="true"></div>
+        <div>
+          <div class="hud-top">
+            <div class="stat-card">
+              <div class="stat-label">Skor</div>
+              <div class="score-row">
+                <span id="hud-score" class="score-val">0</span>
+                <span id="hud-mult" class="mult-badge">1X</span>
+                <span id="hud-combo" class="combo-badge hidden">2x KOMBO</span>
+              </div>
+              <div id="hud-distance" class="dist-sub">0 m</div>
+            </div>
+
+            <div class="hud-right-group">
+              <div class="stat-card coin-card">
+                <span class="coin-dot" aria-hidden="true"></span>
+                <div>
+                  <div class="stat-label">Altın Lira</div>
+                  <div id="hud-coins" class="score-val" style="font-size:17px">0</div>
+                </div>
+              </div>
+              <button id="btn-mute" class="icon-btn" title="Sesi Aç / Kapat" aria-label="Sesi Aç veya Kapat">🔊</button>
+              <button id="btn-pause" class="icon-btn" title="Duraklat" aria-label="Duraklat">⏸</button>
+            </div>
+          </div>
+
+          <div class="region-bar-wrap">
+            <div class="region-mini-label">
+              <span id="hud-region-name">Marmara • İstanbul</span>
+              <span id="hud-best-inline">Rekor: 0</span>
+            </div>
+            <div class="progress-track">
+              <div id="hud-region-progress" class="progress-fill"></div>
+            </div>
+          </div>
+
+          <div id="region-banner" class="region-banner" aria-live="polite">
+            <div id="banner-title" class="region-banner-title">Marmara • İstanbul</div>
+            <div id="banner-sub" class="region-banner-sub">İstiklal Caddesi, Galata & Boğaz</div>
+          </div>
+
+          <div id="bonus-toast" class="bonus-toast" aria-live="polite"></div>
+        </div>
+
+        <div class="hud-bottom">
+          <div id="powerup-list" class="powerup-list"></div>
+          <button id="btn-carpet" class="carpet-btn" type="button">
+            <span>UÇAN HALI</span>
+            <small id="carpet-count">x3 (Space)</small>
+          </button>
+        </div>
+      </div>
+
+      <!-- ANASAYFA -->
+      <section id="screen-home" class="home-screen">
+        <header class="home-topbar">
+          <button id="btn-home-country" class="brand-pill brand-country-btn" type="button" title="Ülke, Bayrak ve Ana Tema Değiştir">
+            <span id="home-flag-icon" class="brand-flag-svg" aria-hidden="true"></span>
+            <span id="home-country-label">Türkiye</span>
+            <span class="country-caret">▾</span>
+          </button>
+
+          <div class="home-topbar-right">
+            <div class="wallet-pill" title="Toplam Altın Lira">
+              <span class="coin-dot" aria-hidden="true"></span>
+              <span id="home-wallet">150</span>
+            </div>
+            <button id="btn-open-leaderboard" class="icon-btn" type="button" title="Liderlik Tablosu" aria-label="Liderlik Tablosu">🏆</button>
+            <button id="btn-open-howto" class="icon-btn" type="button" title="Nasıl Oynanır" aria-label="Nasıl Oynanır">?</button>
+            <button id="btn-home-mute" class="icon-btn" type="button" title="Sesi Aç / Kapat" aria-label="Sesi Aç veya Kapat">🔊</button>
+          </div>
+        </header>
+
+        <div class="home-hero">
+          <div id="home-hero-eyebrow" class="hero-eyebrow">3D DÜNYA TURU • 7 BÖLGE</div>
+          <h1 id="home-hero-title" class="hero-title">TÜRKİYE KOŞUSU</h1>
+          <div id="home-route-strip" class="home-route-strip" role="radiogroup" aria-label="Başlangıç Bölgesi Seçimi"></div>
+          <div id="home-region-note" class="home-region-note">📍 Başlangıç: Marmara • İstanbul</div>
+
+          <div class="home-equipped-bar">
+            <div class="equipped-chip">
+              <span>Kıyafet:</span>
+              <strong id="home-equipped-outfit">İstanbullu Gezgin</strong>
+            </div>
+            <div class="equipped-chip">
+              <span>Halı:</span>
+              <strong id="home-equipped-carpet">Hereke Klasik</strong>
+            </div>
+            <div class="equipped-chip">
+              <span>Bayrak:</span>
+              <strong id="home-equipped-flag">Türkiye</strong>
+            </div>
+            <div class="equipped-chip">
+              <span>Rekor:</span>
+              <strong id="home-best-score">0</strong>
+            </div>
+          </div>
+        </div>
+
+        <div id="home-showcase-stage" class="home-showcase-stage" title="Karakteri döndürmek için sürükle">
+          <button id="btn-model-toggle" class="model-toggle-btn" type="button" title="3D İskelet ve Stilize Karakter Arasında Geçiş Yap">🤖 3D İskelet</button>
+          <span class="home-rotate-hint">↔ 360° İncele</span>
+        </div>
+
+        <footer class="home-dock">
+          <div id="home-mission" class="home-mission">🎯 Görev: 25 Altın Lira Topla • Ödül: +60 🪙</div>
+          <div class="home-actions">
+            <button id="btn-open-world" class="shop-nav-btn world-nav-btn" type="button">
+              <span>🌍 ÜLKE &amp; TEMA</span>
+              <small>Bayrak &amp; Bölge</small>
+            </button>
+            <button id="btn-open-shop" class="shop-nav-btn" type="button">
+              <span id="shop-badge" class="shop-badge hidden">!</span>
+              <span>🛍️ MAĞAZA</span>
+              <small>Kıyafet &amp; Halı</small>
+            </button>
+          </div>
+          <button id="btn-start" class="primary-btn home-play-btn" type="button">▶ KOŞUYA BAŞLA</button>
+        </footer>
+      </section>
+
+      <!-- MAĞAZA (KIYAFET, HALI & GÜÇLENDİRMELER) -->
+      <section id="screen-shop" class="shop-screen hidden">
+        <header class="shop-topbar">
+          <button id="btn-shop-back" class="back-btn" type="button">← Anasayfa</button>
+          <div class="shop-title">MAĞAZA</div>
+          <div class="shop-topbar-right">
+            <button id="btn-daily-gift" class="gift-btn" type="button" title="Günlük Hediye Altın">🎁 +100</button>
+            <div class="wallet-pill">
+              <span class="coin-dot" aria-hidden="true"></span>
+              <span id="shop-wallet">150</span>
+            </div>
+          </div>
+        </header>
+
+        <div id="shop-preview-stage" class="shop-preview-stage">
+          <div id="shop-preview-badge" class="shop-preview-badge">İstanbullu Gezgin</div>
+          <div class="shop-preview-hint">360° Döndürmek İçin Sürükle</div>
+        </div>
+
+        <div class="shop-drawer">
+          <div class="shop-tabs" role="tablist">
+            <button id="tab-outfits" class="shop-tab active" type="button" role="tab" aria-selected="true">Kıyafetler</button>
+            <button id="tab-carpets" class="shop-tab" type="button" role="tab" aria-selected="false">Halılar</button>
+            <button id="tab-upgrades" class="shop-tab" type="button" role="tab" aria-selected="false">Güçlendir</button>
+          </div>
+
+          <div id="shop-feedback" class="shop-feedback" aria-live="polite"></div>
+          <div id="shop-grid" class="shop-grid"></div>
+        </div>
+      </section>
+
+      <!-- ÜLKE, BAYRAK & ANA TEMA MENÜSÜ -->
+      <section id="screen-world" class="shop-screen hidden">
+        <header class="shop-topbar">
+          <button id="btn-world-back" class="back-btn" type="button">← Anasayfa</button>
+          <div class="shop-title">ÜLKE &amp; TEMA</div>
+          <div class="shop-topbar-right">
+            <div class="wallet-pill">
+              <span class="coin-dot" aria-hidden="true"></span>
+              <span id="world-wallet">150</span>
+            </div>
+          </div>
+        </header>
+
+        <div id="world-preview-stage" class="shop-preview-stage">
+          <div id="world-preview-badge" class="shop-preview-badge">Türkiye • Ana Tema</div>
+          <div class="shop-preview-hint">360° Bayrak &amp; Tema Önizlemek İçin Sürükle</div>
+        </div>
+
+        <div class="shop-drawer">
+          <div id="world-continent-tabs" class="world-tabs" role="tablist"></div>
+          <div id="world-feedback" class="shop-feedback" aria-live="polite"></div>
+          <div id="world-grid" class="shop-grid"></div>
+        </div>
+      </section>
+
+      <!-- Duraklatma Ekranı -->
+      <section id="modal-pause" class="modal-overlay hidden">
+        <div class="modal-card">
+          <div class="modal-kicker">Oyun Duraklatıldı</div>
+          <h2 class="modal-title">Mola Verildi</h2>
+          <p class="modal-desc">Hazır olduğunda koşuna kaldığın yerden devam edebilirsin.</p>
+          <button id="btn-resume" class="primary-btn" type="button">DEVAM ET</button>
+          <button id="btn-pause-home" class="secondary-btn" type="button">ANASAYFAYA DÖN</button>
+        </div>
+      </section>
+
+      <!-- Oyun Sonu Ekranı -->
+      <section id="modal-gameover" class="modal-overlay hidden">
+        <div class="modal-card">
+          <div class="modal-kicker">Koşu Tamamlandı</div>
+          <h2 class="modal-title">Harika Koşu!</h2>
+          <p id="gameover-region" class="modal-desc">Son Bölge: Marmara • İstanbul</p>
+
+          <div class="stats-summary">
+            <div class="summary-box">
+              <strong id="final-score">0</strong>
+              <span>Final Skor</span>
+            </div>
+            <div class="summary-box">
+              <strong id="final-coins">+0</strong>
+              <span>Kazanılan Altın</span>
+            </div>
+            <div class="summary-box">
+              <strong id="final-distance">0 m</strong>
+              <span>Mesafe</span>
+            </div>
+            <div class="summary-box">
+              <strong id="final-best">0</strong>
+              <span>En Yüksek Skor</span>
+            </div>
+          </div>
+
+          <button id="btn-restart" class="primary-btn" type="button">TEKRAR KOŞ</button>
+          <div class="gameover-utility-row">
+            <button id="btn-gameover-leaderboard" class="secondary-btn" type="button">🏆 SIRALAMA</button>
+            <button id="btn-share-score" class="secondary-btn" type="button">📤 PAYLAŞ</button>
+          </div>
+          <div id="share-feedback" class="shop-feedback" aria-live="polite"></div>
+          <button id="btn-gameover-home" class="secondary-btn" type="button">ANASAYFA &amp; MAĞAZA</button>
+        </div>
+      </section>
+
+      <!-- Liderlik Tablosu Ekranı -->
+      <section id="modal-leaderboard" class="modal-overlay hidden">
+        <div class="modal-card leaderboard-card">
+          <div class="modal-kicker">Küresel Koşu Sıralaması</div>
+          <h2 class="modal-title">🏆 Liderlik Tablosu</h2>
+          <div class="player-name-row">
+            <label for="input-player-name" class="player-name-label">Koşucu Adı:</label>
+            <input id="input-player-name" class="player-name-input" type="text" maxlength="20" placeholder="Gezgin" />
+          </div>
+          <div id="leaderboard-list" class="leaderboard-list"></div>
+          <button id="btn-leaderboard-close" class="primary-btn" type="button">KAPAT</button>
+        </div>
+      </section>
+
+      <!-- Nasıl Oynanır Ekranı -->
+      <section id="modal-howto" class="modal-overlay hidden">
+        <div class="modal-card">
+          <div class="modal-kicker">Kontroller &amp; İpuçları</div>
+          <h2 class="modal-title">Nasıl Oynanır?</h2>
+          <div class="howto-list">
+            <div class="howto-row">
+              <strong>⬅️ ➡️ Şerit Değiştir</strong>
+              <span>Sağa/sola kaydır veya Ok / A-D tuşları</span>
+            </div>
+            <div class="howto-row">
+              <strong>⬆️ Zıpla • ⬇️ Takla At</strong>
+              <span>Yukarı/aşağı kaydır veya W-S tuşları (takladayken zıplarsan anında kalkar)</span>
+            </div>
+            <div class="howto-row">
+              <strong>🪄 Uçan Halı (Kalkan)</strong>
+              <span>Çift dokun veya Space / E ile havalan</span>
+            </div>
+            <div class="howto-row">
+              <strong>🧿 Kültürel Jokerler &amp; Tüneller</strong>
+              <span>Seçtiğin ülkeye göre Nazar Boncuğu / tılsım ve Balon / Fener / Zeplin jokerleri değişir; uçarak tünel üstünden geç</span>
+            </div>
+            <div class="howto-row">
+              <strong>⚡ Kıl Payı &amp; Bekçi</strong>
+              <span>Engellere yakın geç +50 puan kap; takılırsan Bekçi yaklaşır</span>
+            </div>
+          </div>
+          <button id="btn-howto-close" class="primary-btn" type="button">ANLADIM</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
